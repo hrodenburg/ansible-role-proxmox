@@ -462,6 +462,13 @@ chapter in the PVE Documentation.
 # pve_cluster_addr1_priority: 0
 ```
 
+In case your host address and corosync cluster address are not the same, you can
+specify a specific host address to be used in /etc/hosts.
+
+```
+# pve_host_addr: "{{ defaults to pve_cluster_addr0 }}"
+```
+
 You can set options in the datacenter.cfg configuration file:
 
 ```
