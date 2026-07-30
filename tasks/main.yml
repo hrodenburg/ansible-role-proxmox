@@ -43,7 +43,7 @@
     marker: "# {mark} ANSIBLE MANAGED: Proxmox Cluster Hosts"
     content: "\
       {% for host in groups[pve_group] %}\
-        {{ hostvars[host].pve_cluster_addr0 }}
+        {{ hostvars[host].pve_host_addr }}
         {{ hostvars[host].ansible_facts['fqdn'] }}
         {{ hostvars[host].ansible_facts['hostname'] }}
 
@@ -79,10 +79,10 @@
   loop: "{{ groups[pve_group] }}"
   vars:
     _correct_line: "\
-      {{ hostvars[item].pve_cluster_addr0 }}
+      {{ hostvars[item].pve_host_addr }}
       {{ hostvars[item].ansible_facts['fqdn'] }}
       {{ hostvars[item].ansible_facts['hostname'] }}"
-    _correct_ip: "{{ hostvars[item].pve_cluster_addr0 }}"
+    _correct_ip: "{{ hostvars[item].pve_host_addr }}"
     _match_hosts: >-
       [
         "{{ hostvars[item].ansible_facts['fqdn'] }}",
@@ -103,7 +103,7 @@
       {# Require there be a word boundary at the end of the name(s). #}\
       {# This can be any whitespace, or end-of-line. #}\
       (\\s+.*|\\s*)$"
-    line: "{{ hostvars[inventory_hostname].pve_cluster_addr0 }} {{ ansible_facts['fqdn'] }} {{ ansible_facts['hostname'] }}"
+    line: "{{ hostvars[inventory_hostname].pve_host_addr }} {{ ansible_facts['fqdn'] }} {{ ansible_facts['hostname'] }}"
     backup: yes
   when: "not pve_cluster_enabled | bool and pve_manage_hosts_enabled | bool"
 
