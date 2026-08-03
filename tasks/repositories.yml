@@ -47,6 +47,11 @@
     enabled: true
   register: _pve_repo
 
+- name: Ensure PVE repository is absent (legacy)
+  ansible.builtin.file:
+    path: "/etc/apt/sources.list.d/proxmox.list"
+    state: absent
+
 - name: Ensure Ceph repository (PVE 8 and below) is compatible with new filename (PVE 9)
   ansible.builtin.command:
     mv "{{ _pve_ceph_repo_file_old }}" "{{ _pve_ceph_repo_file }}"
