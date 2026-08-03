@@ -47,7 +47,6 @@
         {{ hostvars[host].ansible_facts['fqdn'] }}
         {{ hostvars[host].ansible_facts['hostname'] }}
 
-
       {% endfor %}"
   when: "pve_cluster_enabled | bool and pve_manage_hosts_enabled | bool"
 
