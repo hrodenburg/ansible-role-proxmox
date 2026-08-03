@@ -83,11 +83,9 @@
       {{ hostvars[item].ansible_facts['fqdn'] }}
       {{ hostvars[item].ansible_facts['hostname'] }}"
     _correct_ip: "{{ hostvars[item].pve_host_addr }}"
-    _match_hosts: >-
-      [
-        "{{ hostvars[item].ansible_facts['fqdn'] }}",
-        "{{ hostvars[item].ansible_facts['hostname'] }}"
-      ]
+    _match_hosts:
+    - "{{ hostvars[item].ansible_facts['fqdn'] }}"
+    - "{{ hostvars[item].ansible_facts['hostname'] }}"
   when: "pve_cluster_enabled | bool and pve_manage_hosts_enabled | bool"
 
 - name: Define hostname in /etc/hosts for single-host installations
